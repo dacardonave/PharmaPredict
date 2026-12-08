@@ -1,6 +1,6 @@
 # Phase III demo runbook and feature tour
 
-Presenters: **Daniel Cardona** presents the database (parts 0 and 9) and **Dare Akinpelu** presents the application (parts 1 to 8). Total time: 45 minutes (plan in the Phase III report, Table D-1). One-page checklist for the day: `docs/PRESENTATION_DAY_CHECKLIST.md`. How to use each screen: `docs/USER_GUIDE.md`.
+Presenters: **Daniel Cardona** presents the database (parts 0 and 9) and **Dare Akinpelu** presents the application (parts 1 to 8). Total time: 45 minutes (plan in the Phase III report, Table D-1). The deck has 25 slides: Daniel 1 to 12, Dare 13 to 23, both 24 and 25. One-page checklist for the day: `docs/PRESENTATION_DAY_CHECKLIST.md`. How to use each screen: `docs/USER_GUIDE.md`.
 
 Keep the demo short and deterministic. Every step below uses the original data, so the numbers on screen match this page.
 
@@ -26,6 +26,21 @@ Keep the demo short and deterministic. Every step below uses the original data, 
 | Expiry screen | No expired stock; one lot (BAT00101, Aripiprazole 10 mg, 2,190 units) expires in 13 days |
 
 The dates of the data end on 2016-11-07: the application treats that moment as "now".
+
+## Which slide goes with which part
+
+| Part | Slides | Who |
+|---|---|---|
+| 0 Rules inside the database (live) | 9 to 12 | Daniel |
+| 1 Tour of the window | 13, 14 | Dare |
+| 2 Dashboard | 16 | Dare |
+| 3 Inventory and Medications | 15, 17 | Dare |
+| 4 FEFO and dispense | 18 | Dare |
+| 5 Adjustment and 6 Order, receipt | 19, 20 | Dare |
+| 7 Expiry | 21 | Dare |
+| 8 Reports | 22, 23 | Dare |
+| 9 Tests, performance, recovery | 24 (tests), documents for the rest | Both |
+| Questions | 25 | Both |
 
 ## Live demo sequence
 
@@ -75,6 +90,8 @@ Run `python scripts/sql_evidence.py` or open `docs/SQL_EVIDENCE.md` and show, on
 - Type in the filter box to narrow rows; sort a column; press **Export CSV** once.
 
 ### 9. Tests, performance and recovery (both presenters, 4 minutes)
+Slide 24 shows the tests. Performance and recovery have no slides: open the documents below. Then say the limits aloud (no user accounts, approvals not stored, no application log, one pharmacy, no forecast) before the questions on slide 25.
+
 - Run `python -m pytest -q` (or show the last green run): **405 tests**.
 - Show `docs/PERFORMANCE.md` (balances about 2.7 times faster, FEFO dispense about 11 times faster).
 - Show `docs/DB_INSTALL_BACKUP_RECOVERY.md`, section 7: a backup restored with identical counts and balances.

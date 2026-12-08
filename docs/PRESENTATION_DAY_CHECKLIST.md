@@ -1,7 +1,7 @@
 # Presentation day checklist (December 8)
 
 One page for both presenters. Full demo steps: `docs/DEMO_RUNBOOK.md`. Slides: `docs/report/PharmaPredict_Phase_III_Presentation.pptx`.
-Daniel Cardona presents slides 1 to 12 (and 25, 26); Dare Akinpelu presents slides 13 to 23; both share 24, 27 and 28.
+The deck has 25 slides. Daniel Cardona presents slides 1 to 12; Dare Akinpelu presents slides 13 to 23; both share 24 and 25.
 
 ## The evening before
 
@@ -39,10 +39,11 @@ Daniel Cardona presents slides 1 to 12 (and 25, 26); Dare Akinpelu presents slid
 | 9 to 17 | Daniel | Rules inside the database, live (slides 9 to 12) |
 | 17 to 32 | Dare | The application, live: dashboard, inventory, medications, dispense, adjustment, purchase order and receipt, orders and expiry (slides 13 to 21) |
 | 32 to 37 | Dare | Reports and alerts, people stay in control (slides 22, 23) |
-| 37 to 41 | Both | Tests, performance, backup and recovery (slides 24 to 26) |
-| 41 to 45 | Both | Limits, next steps, questions (slides 27, 28) |
+| 37 to 41 | Both | Automated tests (slide 24); performance and backup are shown from the documents, not from slides (`docs/PERFORMANCE.md`, `docs/DB_INSTALL_BACKUP_RECOVERY.md` section 7) |
+| 41 to 45 | Both | Limits and next steps said aloud, then questions (slide 25) |
 
 - Say the key message of each part first, then show it.
+- There is no slide for the limits: say them aloud before the questions. No user accounts or roles, approvals are a confirmation dialog and are not stored, no application log, one pharmacy, no demand forecast. Next step: sign-in and stored approvals.
 - Dispense **MED008**, quantity 1, any prescription number. Say that the application asks for confirmation.
 - Do not fix a bug live for more than a minute: use the fallback below and move on.
 
