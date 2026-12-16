@@ -1,6 +1,6 @@
 # Phase III demo runbook and feature tour
 
-Presenters: **Daniel Cardona** presents the database (parts 0 and 9) and **Dare Akinpelu** presents the application (parts 1 to 8). Total time: 45 minutes (plan in the Phase III report, Table D-1). The deck has 25 slides: Daniel 1 to 12, Dare 13 to 23, both 24 and 25. One-page checklist for the day: `docs/PRESENTATION_DAY_CHECKLIST.md`. How to use each screen: `docs/USER_GUIDE.md`.
+This 45-minute version includes Gerald Akorli’s forecasting extension. Daniel Cardona presents slides 1–12, Dare Akinpelu presents slides 13–23 and Gerald presents slides 24–31. The team shares slides 32–33. See the [presentation day checklist](PRESENTATION_DAY_CHECKLIST.md) for timing and the [user guide](USER_GUIDE.md) for the desktop screens.
 
 Keep the demo short and deterministic. Every step below uses the original data, so the numbers on screen match this page.
 
@@ -13,7 +13,9 @@ Keep the demo short and deterministic. Every step below uses the original data, 
    Do **not** run `docker compose up` on a machine whose container exists (it would create a second, empty server).
 3. `source .venv/bin/activate`, then `python -m alembic current` shows `0009`.
 4. `python scripts/demo_smoke.py` ends with **SMOKE TEST: PASS**. Do not start the live demo otherwise.
-5. `python -m app` and leave the window on the Dashboard, behind the slides.
+5. Install the forecasting dependencies with `python -m pip install -r requirements.txt`. Run `python -m app` and leave the window on the Dashboard, behind the slides.
+
+6. Before posting any changes, run **Analytics > Advanced demand forecasting > Train / refresh forecasts**. Confirm the optional models are available and export the 180 forecasts to CSV. Keep the original results open on a separate instance or use slides 28–30 after the live demo changes the ledger.
 
 ## Figures to expect on the original data
 
@@ -39,8 +41,9 @@ The dates of the data end on 2016-11-07: the application treats that moment as "
 | 5 Adjustment and 6 Order, receipt | 19, 20 | Dare |
 | 7 Expiry | 21 | Dare |
 | 8 Reports | 22, 23 | Dare |
-| 9 Tests, performance, recovery | 24 (tests), documents for the rest | Both |
-| Questions | 25 | Both |
+| 9 Demand forecasting | 24 to 31 | Gerald |
+| 10 Tests, performance and recovery | 32 and supporting documents | Team |
+| Questions | 33 | Team |
 
 ## Live demo sequence
 
@@ -53,7 +56,7 @@ Run `python scripts/sql_evidence.py` or open `docs/SQL_EVIDENCE.md` and show, on
 - Status bar: the database in use and the reference date of the data.
 - Hover a card, a menu entry, a button or a column title: every control has a tooltip, and each screen starts with an orange hint.
 
-### 2. Dashboard (2 minutes)
+### 2. Dashboard (1 minute)
 - Seven cards; the orange ones (below reorder point, expiring lots) need attention.
 - Three charts: top 8 by value (horizontal bars), units per month (line), top 8 by usage in 30 days. Hover a bar or a point for the exact figure.
 - Alerts table: advisory only, nothing is ordered or posted by itself.
@@ -64,17 +67,17 @@ Run `python scripts/sql_evidence.py` or open `docs/SQL_EVIDENCE.md` and show, on
 - Medications: type `gaba` in the search box; the table narrows as you type. Select **MED008, Gabapentin 300 mg**: its lots appear below with status USABLE, EXPIRED or EMPTY.
 - Select a lot and open the tab **Ledger of the selected lot**: every movement with the **balance after it**. The last balance is the stock of the lot; this is the ledger idea of the project made visible.
 
-### 4. FEFO and dispense (3 minutes)
+### 4. FEFO and dispense (2 minutes)
 - Press *Dispense this medication* (from Medications) and Dispense opens with MED008 filled in. Press **Show FEFO**: only lots with stock that have not expired, earliest expiration first (rank 1).
 - Type quantity 1, a demo prescription number (for example RX-DEMO-0001). Start typing an employee in the box: the field **auto-completes** (`EMP003`).
 - Press **Confirm & dispense**, show the confirmation dialog, answer Yes.
 - Go to Inventory and Reports > Transaction history: the quantity went down by one and the new DISPENSE movement is at the top. *(This changes the stock: restore afterwards.)*
 
-### 5. Adjustment (2 minutes)
+### 5. Adjustment (1 minute)
 - In Medications select a lot and press *Adjust the selected lot*; Adjustment opens with the batch filled in (the batch field also auto-completes by ID, lot or medication).
 - Post +1 and confirm. Then try a change that would make the lot negative: the system refuses and nothing is posted.
 
-### 6. Order from an alert, purchase order and receipt (4 minutes)
+### 6. Order from an alert, purchase order and receipt (3 minutes)
 - Dashboard: select the alert **Liraglutide 18 mg/3 mL (LOW_STOCK)** and press **Create order for the selected alert**.
 - Purchasing & Receiving opens with supplier, **13 packages**, unit cost and dates **proposed**. Say it clearly: the system only proposes; nothing exists until a person presses **Confirm & create PO** (business rule seven). Dates are picked with a calendar.
 - Confirm. The screen returns the order ID and the line ID.
@@ -89,10 +92,26 @@ Run `python scripts/sql_evidence.py` or open `docs/SQL_EVIDENCE.md` and show, on
 - Low stock / reorder, Expiring <= 60 days, Inventory valuation, Transaction history, Order status and Turnover.
 - Type in the filter box to narrow rows; sort a column; press **Export CSV** once.
 
-### 9. Tests, performance and recovery (both presenters, 4 minutes)
-Slide 24 shows the tests. Performance and recovery have no slides: open the documents below. Then say the limits aloud (no user accounts, approvals not stored, no application log, one pharmacy, no forecast) before the questions on slide 25.
+### 9. Demand forecasting (Gerald Akorli, 7 minutes)
 
-- Run `python -m pytest -q` (or show the last green run): **405 tests**.
+| Elapsed time | Slide | What to show |
+|---|---|---|
+| 0:00–0:35 | 24 | Ask how long the current stock will last. Open the forecasts prepared before the demo. |
+| 0:35–1:30 | 25 | Explain how 92,629 dispensing records become daily totals for 60 medications. |
+| 1:30–2:35 | 26 | Distinguish the 15 inputs known at the forecast date from the following 7, 14 or 30 days of demand. |
+| 2:35–3:30 | 27 | Explain the 30-day average baseline and the separate 60-day validation and test periods. |
+| 3:30–4:35 | 28 | In **Held-out model metrics**, compare 30-day WAPE of 9.41% for Random Forest with 10.26% for the moving average. Validation chose the moving average. |
+| 4:35–5:45 | 29 | Select **MED001, Amoxicillin 500 mg**, then **30 days**. Compare 2,219 usable units with the forecast of 5,168 and range of 4,127–6,529. The selected model's 30-day interval covered 79.3% of test observations across all medications. |
+| 5:45–6:35 | 30 | Switch among 7, 14 and 30 days. With zero units on order, the app suggests 0, 2 and 9 extra packages of 500 units. It never places an order. |
+| 6:35–7:00 | 31 | Explain the limits of synthetic data, delivery assumptions and future expiry. Hand back to the team. |
+
+If a model cannot load or the data has changed, use the saved results and identify them as the original workbook run. See the [forecasting guide](ADVANCED_FORECASTING.md).
+
+### 10. Tests, performance and recovery (team, 4 minutes)
+
+Slide 32 groups the 411 tests by module. Show the performance and recovery documents below. Reserve the final four minutes for limitations and questions on slide 33.
+
+- Run `python -m pytest -q` or show the latest run. Give the passed and skipped counts separately. The six forecasting tests also run with `python -m pytest tests/test_forecasting.py -q`.
 - Show `docs/PERFORMANCE.md` (balances about 2.7 times faster, FEFO dispense about 11 times faster).
 - Show `docs/DB_INSTALL_BACKUP_RECOVERY.md`, section 7: a backup restored with identical counts and balances.
 - After the demo: `scripts/demo_db.sh restore`.
@@ -111,6 +130,7 @@ Slide 24 shows the tests. Performance and recovery have no slides: open the docu
 - [ ] Orders list and receipt prefilled from a line
 - [ ] Expiry screen and write-off through the ledger
 - [ ] Reports, filter and CSV export
+- [ ] Forecast intervals, model comparison and package advice for MED001
 - [ ] The database refuses invalid changes even outside the application (part 0)
 
 ## Talking points
