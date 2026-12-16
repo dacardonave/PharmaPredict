@@ -2,20 +2,23 @@
 
 **Mercy University · CISC 520 · Fall 2026 · Team project**
 
-PharmaPredict is a proposed Python desktop application backed by **MySQL** for tracking pharmacy inventory at the batch/lot level. The development plan covers inventory transactions, purchasing and receiving, FEFO guidance, stock alerts, inventory valuation and audit queries.
+PharmaPredict is a Python desktop application backed by **MySQL** for tracking pharmacy inventory at the batch/lot level. The prototype covers inventory transactions, purchasing and receiving, FEFO guidance, stock alerts, inventory valuation and audit queries.
 
-> **Project status:** planning and development scaffold. The presence of a tracked task does **not** mean the feature is implemented. All dates in the attached plan are provisional until the instructor confirms the submission deadlines.
+> **Project status:** Academic prototype with a read-only forecasting extension. The original work breakdown records the planning phase.
 
 ## Team responsibilities
 
-| Contributor | Proposed primary role |
+| Contributor | Contribution |
 | --- | --- |
 | Daniel Cardona | Database & Data Engineering Lead |
 | Dare Akinpelu | Backend, Desktop Application & Integration Lead |
+| Gerald Akorli | Demand forecasting, model evaluation and inventory recommendations |
 
-Gerald Akorli, the original backend and analytics lead, left the project in mid-November 2026. His tasks were taken over by Dare Akinpelu, and each remaining member reviews the other's work.
+## Demand forecasting
 
-Individual GitHub assignments require each teammate's exact GitHub username. Team ownership in the GitHub Project is represented by its **Team Member** field until usernames are confirmed.
+After importing the synthetic workbook, open **Analytics > Advanced demand forecasting** and select **Train / refresh forecasts**. Compare 7-, 14- and 30-day estimates, review held-out errors and export the results to CSV. The app suggests whole packages without placing orders or changing stock.
+
+See the [forecasting guide](docs/ADVANCED_FORECASTING.md) and [Phase III slides](docs/report/PharmaPredict_Phase_III_Presentation.pptx).
 
 ## Technology plan
 

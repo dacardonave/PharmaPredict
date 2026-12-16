@@ -1,14 +1,14 @@
-# Presentation day checklist (December 8)
+# Presentation day checklist
 
-One page for both presenters. Full demo steps: `docs/DEMO_RUNBOOK.md`. Slides: `docs/report/PharmaPredict_Phase_III_Presentation.pptx`.
-The deck has 25 slides. Daniel Cardona presents slides 1 to 12; Dare Akinpelu presents slides 13 to 23; both share 24 and 25.
+For the three presenters. Full demo steps: `docs/DEMO_RUNBOOK.md`. Slides: `docs/report/PharmaPredict_Phase_III_Presentation.pptx`.
+The deck has 33 slides. Daniel Cardona presents slides 1–12, Dare Akinpelu presents 13–23 and Gerald Akorli presents 24–31. Everyone shares 32–33.
 
 ## The evening before
 
 - [ ] Rehearsal done with a timer (`docs/REHEARSAL_REPORT.md` filled in). Target: 45 minutes, not more.
 - [ ] Database back to the original data: `scripts/demo_db.sh restore`, then `scripts/demo_db.sh status` must show **93197** ledger rows and value **504943.6995**.
 - [ ] A backup exists: `backups/pre-demo.sql` (if not, make it now with `scripts/demo_db.sh backup`, while the data are original).
-- [ ] Both laptops: `git pull`, `python -m alembic current` shows `0009`, `python scripts/demo_smoke.py` ends with `SMOKE TEST: PASS`.
+- [ ] Demo laptops: `git pull`, `python -m alembic current` shows `0009`, `python scripts/demo_smoke.py` ends with `SMOKE TEST: PASS`.
 - [ ] The presentation exported to **PDF** as well, and a copy of the PPTX and the PDF on a USB stick (and in the cloud).
 - [ ] The workbook, `backups/pre-demo.sql` and the repository bundle saved outside the laptop (USB or cloud). Never put `.env` in the cloud or share it.
 - [ ] Chargers, a USB-C/HDMI adapter and a pointer or clicker packed.
@@ -21,6 +21,8 @@ The deck has 25 slides. Daniel Cardona presents slides 1 to 12; Dare Akinpelu pr
 - [ ] `python scripts/demo_smoke.py` ends with `SMOKE TEST: PASS`.
 - [ ] Notifications off (Do Not Disturb), other apps closed, battery charged and plugged in, screen never sleeps, brightness high.
 - [ ] Start the application once to see that it opens, look at the Dashboard (**$504,944**, 3 below reorder point), then close it. Do not post anything yet.
+
+- [ ] Gerald runs **Analytics > Advanced demand forecasting > Train / refresh forecasts** against the original data in a separate app instance. Check all four models and save the 180-row CSV before the live transactions.
 
 ## Ten minutes before, in the room
 
@@ -37,13 +39,14 @@ The deck has 25 slides. Daniel Cardona presents slides 1 to 12; Dare Akinpelu pr
 | 0 to 3 | Daniel | Problem and goals (slides 1 to 5) |
 | 3 to 9 | Daniel | Data model and the ledger idea (slides 6 to 8) |
 | 9 to 17 | Daniel | Rules inside the database, live (slides 9 to 12) |
-| 17 to 32 | Dare | The application, live: dashboard, inventory, medications, dispense, adjustment, purchase order and receipt, orders and expiry (slides 13 to 21) |
-| 32 to 37 | Dare | Reports and alerts, people stay in control (slides 22, 23) |
-| 37 to 41 | Both | Automated tests (slide 24); performance and backup are shown from the documents, not from slides (`docs/PERFORMANCE.md`, `docs/DB_INSTALL_BACKUP_RECOVERY.md` section 7) |
-| 41 to 45 | Both | Limits and next steps said aloud, then questions (slide 25) |
+| 17 to 28 | Dare | Application demo, including dispensing, purchasing and expiry (slides 13–21) |
+| 28 to 30 | Dare | Reports, alerts and human approval (slides 22–23) |
+| 30 to 37 | Gerald | Forecasting, model evaluation and Amoxicillin package recommendations (slides 24–31) |
+| 37 to 41 | Team | Test coverage (slide 32), performance and recovery evidence in the runbook |
+| 41 to 45 | Team | Limitations and questions (slide 33) |
 
 - Say the key message of each part first, then show it.
-- There is no slide for the limits: say them aloud before the questions. No user accounts or roles, approvals are a confirmation dialog and are not stored, no application log, one pharmacy, no demand forecast. Next step: sign-in and stored approvals.
+- Mention one pharmacy, synthetic history, no stored approvals or sign-in, and no application log. Forecasts assume orders arrive and omit future expiry.
 - Dispense **MED008**, quantity 1, any prescription number. Say that the application asks for confirmation.
 - Do not fix a bug live for more than a minute: use the fallback below and move on.
 
@@ -55,6 +58,7 @@ The deck has 25 slides. Daniel Cardona presents slides 1 to 12; Dare Akinpelu pr
 | "Database unavailable" or connection refused | `docker ps`. If the container is stopped: `docker start pharmapredict-mysql`, wait 10 seconds and press Refresh. If Docker itself is not running: `open -a Docker` and wait. |
 | The numbers look different (value not $504,944, or the ledger bigger) | Someone rehearsed after the last restore. Say nothing; carry on: it is only a different value. Restore afterwards if you need the original data. |
 | A refusal message you did not expect | Read it aloud: it is the database protecting the data, which is the point of the project. |
+| Forecasts differ or the models are still training | Use slides 28–30 and the original CSV. Explain that live stock movements can change the advice. |
 | The slides do not open | Open the PDF copy, or the USB stick copy. |
 | The demo takes too long | Skip purchase order and receipt (slide 19) and go to the reports. |
 | Total failure of the application | Show the views directly in MySQL: `SELECT * FROM vw_inventory_summary LIMIT 10;` and `SELECT * FROM vw_reorder_suggestion WHERE BelowReorderPoint = 1;`. The database is the main deliverable. |
@@ -64,4 +68,4 @@ The deck has 25 slides. Daniel Cardona presents slides 1 to 12; Dare Akinpelu pr
 - [ ] `scripts/demo_db.sh restore` if the data are going to be used again.
 - [ ] Note the questions asked and the feedback (for the final report).
 - [ ] Phase II section E: percentages, comments and signatures; sign `docs/ACCEPTANCE_LOG.md` and `docs/RELEASE_ACCEPTANCE_CHECKLIST.md`.
-- [ ] Merge pull request #57 once it is reviewed, and ask the repository owner for admin rights for both of you.
+- [ ] Keep the original forecast export with the rehearsal notes.
